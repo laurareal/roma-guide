@@ -121,6 +121,41 @@ const checklist = document.querySelector("#checklist");
 const progressLabel = document.querySelector("#progress-label");
 const progressBar = document.querySelector("#progress-bar");
 const progressFill = document.querySelector("#progress-fill");
+const weatherStatus = document.querySelector("#weather-status");
+const weatherCurrent = document.querySelector("#weather-current");
+const weatherForecast = document.querySelector("#weather-forecast");
+const refreshWeatherButton = document.querySelector("#refresh-weather");
+const weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=6";
+const weatherDescriptions = {
+  0: { label: "Despejado", icon: "☀️" },
+  1: { label: "Mayormente despejado", icon: "🌤️" },
+  2: { label: "Parcialmente nuboso", icon: "⛅" },
+  3: { label: "Cubierto", icon: "☁️" },
+  45: { label: "Niebla", icon: "🌫️" },
+  48: { label: "Niebla helada", icon: "🌫️" },
+  51: { label: "Llovizna ligera", icon: "🌦️" },
+  53: { label: "Llovizna moderada", icon: "🌦️" },
+  55: { label: "Llovizna intensa", icon: "🌧️" },
+  56: { label: "Llovizna helada ligera", icon: "🌧️" },
+  57: { label: "Llovizna helada intensa", icon: "🌧️" },
+  61: { label: "Lluvia ligera", icon: "🌧️" },
+  63: { label: "Lluvia moderada", icon: "🌧️" },
+  65: { label: "Lluvia intensa", icon: "🌧️" },
+  66: { label: "Lluvia helada ligera", icon: "🌧️" },
+  67: { label: "Lluvia helada intensa", icon: "🌧️" },
+  71: { label: "Nevada ligera", icon: "🌨️" },
+  73: { label: "Nevada moderada", icon: "🌨️" },
+  75: { label: "Nevada intensa", icon: "❄️" },
+  77: { label: "Granizo menudo", icon: "🌨️" },
+  80: { label: "Chubascos ligeros", icon: "🌦️" },
+  81: { label: "Chubascos moderados", icon: "🌧️" },
+  82: { label: "Chubascos intensos", icon: "🌧️" },
+  85: { label: "Chubascos de nieve ligeros", icon: "🌨️" },
+  86: { label: "Chubascos de nieve intensos", icon: "❄️" },
+  95: { label: "Tormenta", icon: "⛈️" },
+  96: { label: "Tormenta con granizo ligero", icon: "⛈️" },
+  99: { label: "Tormenta con granizo intenso", icon: "⛈️" }
+};
 let selectedDay = 0;
 
 function renderDayNav() {
@@ -204,12 +239,112 @@ function renderChecklist() {
   updateProgress();
 }
 
+function formatWeatherTemperature(value) {
+  return `${new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 }).format(value)} °C`;
+}
+
+function formatWeatherDate(date) {
+  const parsedDate = new Date(`${date}T12:00:00Z`);
+  return new Intl.DateTimeFormat("es-ES", {
+    weekday: "long",
+    day: "numeric",
+    month: "short",
+    timeZone: "Europe/Rome"
+  }).format(parsedDate);
+}
+
+function weatherDescription(code) {
+  const description = weatherDescriptions[code];
+  if (!description) throw new Error(`Código meteorológico no reconocido: ${code}`);
+  return description;
+}
+
+function validateWeatherData(data) {
+  const requiredDailyFields = [
+    "time",
+    "weather_code",
+    "temperature_2m_max",
+    "temperature_2m_min",
+    "precipitation_probability_max"
+  ];
+  if (!data || !data.current || !data.daily ||
+      requiredDailyFields.some((field) => !Array.isArray(data.daily[field]) || data.daily[field].length < 6)) {
+    throw new Error("La respuesta meteorológica está incompleta.");
+  }
+  if (!Number.isFinite(data.current.temperature_2m) ||
+      !Number.isFinite(data.current.apparent_temperature) ||
+      !Number.isFinite(data.current.weather_code)) {
+    throw new Error("La respuesta no incluye las condiciones actuales.");
+  }
+  weatherDescription(data.current.weather_code);
+  for (let index = 0; index < 6; index += 1) {
+    if (!Number.isFinite(data.daily.temperature_2m_max[index]) ||
+        !Number.isFinite(data.daily.temperature_2m_min[index])) {
+      throw new Error("La respuesta no incluye temperaturas para los seis días.");
+    }
+    weatherDescription(data.daily.weather_code[index]);
+  }
+}
+
+function renderWeather(data) {
+  const currentCondition = weatherDescription(data.current.weather_code);
+  const todayCondition = weatherDescription(data.daily.weather_code[0]);
+  const todayRainChance = data.daily.precipitation_probability_max[0];
+  const updateTime = data.current.time.slice(11, 16);
+
+  weatherCurrent.innerHTML = `
+    <p class="eyebrow">ROMA · AHORA</p>
+    <h3><span aria-hidden="true">${currentCondition.icon}</span> ${currentCondition.label}</h3>
+    <p><strong>${formatWeatherTemperature(data.current.temperature_2m)}</strong></p>
+    <p>Sensación térmica: ${formatWeatherTemperature(data.current.apparent_temperature)} · Máx. ${formatWeatherTemperature(data.daily.temperature_2m_max[0])} · Mín. ${formatWeatherTemperature(data.daily.temperature_2m_min[0])}</p>
+    <p class="card-footnote">Hoy: ${todayCondition.label} · Probabilidad de lluvia: ${todayRainChance === null ? "sin dato" : `${todayRainChance}%`}</p>
+  `;
+  weatherCurrent.setAttribute("aria-busy", "false");
+
+  weatherForecast.innerHTML = data.daily.time.slice(1, 6).map((date, index) => {
+    const dataIndex = index + 1;
+    const condition = weatherDescription(data.daily.weather_code[dataIndex]);
+    const rainChance = data.daily.precipitation_probability_max[dataIndex];
+    return `
+      <article class="info-card">
+        <p class="eyebrow">${index === 0 ? "MAÑANA" : "PREVISIÓN"}</p>
+        <h3>${formatWeatherDate(date)}</h3>
+        <p><span aria-hidden="true">${condition.icon}</span> ${condition.label}</p>
+        <p><strong>Máx. ${formatWeatherTemperature(data.daily.temperature_2m_max[dataIndex])}</strong></p>
+        <p><strong>Mín. ${formatWeatherTemperature(data.daily.temperature_2m_min[dataIndex])}</strong></p>
+        <p class="card-footnote">Probabilidad de lluvia: ${rainChance === null ? "sin dato" : `${rainChance}%`}</p>
+      </article>
+    `;
+  }).join("");
+  weatherStatus.textContent = `Actualizado hoy a las ${updateTime} (hora de Roma).`;
+}
+
+async function loadWeather() {
+  weatherStatus.textContent = "Cargando el tiempo de Roma…";
+  weatherCurrent.setAttribute("aria-busy", "true");
+  refreshWeatherButton.disabled = true;
+  try {
+    const response = await fetch(weatherUrl, { cache: "no-store" });
+    if (!response.ok) throw new Error(`El servicio meteorológico respondió con HTTP ${response.status}.`);
+    const data = await response.json();
+    validateWeatherData(data);
+    renderWeather(data);
+  } catch (error) {
+    weatherStatus.textContent = "No se pudo actualizar el tiempo. Comprueba tu conexión e inténtalo de nuevo.";
+    weatherCurrent.setAttribute("aria-busy", "false");
+    console.error("Error al cargar el tiempo de Roma.", error);
+  } finally {
+    refreshWeatherButton.disabled = false;
+  }
+}
+
 dayNav.addEventListener("click", (event) => {
   const button = event.target.closest("[data-day]");
   if (button) selectDay(Number(button.dataset.day));
 });
 previousButton.addEventListener("click", () => selectDay(selectedDay - 1));
 nextButton.addEventListener("click", () => selectDay(selectedDay + 1));
+refreshWeatherButton.addEventListener("click", loadWeather);
 checklist.addEventListener("change", (event) => {
   if (!event.target.matches('input[type="checkbox"]')) return;
   const checkedItems = [...checklist.querySelectorAll('input[type="checkbox"]:checked')]
@@ -225,6 +360,10 @@ checklist.addEventListener("change", (event) => {
 renderDayNav();
 renderDay();
 renderChecklist();
+loadWeather();
+window.setInterval(() => {
+  if (!document.hidden) loadWeather();
+}, 30 * 60 * 1000);
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").catch((error) => {

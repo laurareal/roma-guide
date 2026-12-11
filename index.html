@@ -68,51 +68,21 @@
     <section class="content-section practical-section" id="weather">
       <div class="section-heading compact-heading">
         <div>
-          <p class="eyebrow">CLIMA · GUÍA ORIENTATIVA</p>
-          <h2>Weather in Rome</h2>
+          <p class="eyebrow">METEOROLOGÍA EN DIRECTO</p>
+          <h2 id="weather-title">Weather in Rome</h2>
         </div>
-        <p class="section-intro">Cinco jornadas, sin fechas de calendario.<br>Consulta las condiciones antes de salir.</p>
+        <p class="section-intro">Condiciones actuales y previsión<br>para los próximos cinco días.</p>
       </div>
-
-      <div class="practical-grid">
-        <article class="info-card">
-          <p class="eyebrow">POSIBLES CHUBASCOS</p>
-          <h3>Día 1</h3>
-          <p><strong>14 °C máxima · 9 °C mínima</strong></p>
-          <p class="card-footnote">Si llueve, deja el mirador para cuando escampe.</p>
-        </article>
-        <article class="info-card">
-          <p class="eyebrow">POSIBLES CHUBASCOS</p>
-          <h3>Día 2</h3>
-          <p><strong>14 °C máxima · 10 °C mínima</strong></p>
-          <p class="card-footnote">Mantén las visitas interiores y reduce el paseo en bicicleta si llueve.</p>
-        </article>
-        <article class="info-card">
-          <p class="eyebrow">LLUVIA O CHUBASCOS</p>
-          <h3>Día 3</h3>
-          <p><strong>15 °C máxima · 12 °C mínima</strong></p>
-          <p class="card-footnote">Lleva calzado impermeable y acorta el paseo por Trastevere si llueve.</p>
-        </article>
-        <article class="info-card">
-          <p class="eyebrow">LLUVIA</p>
-          <h3>Día 4</h3>
-          <p><strong>14 °C máxima · 9 °C mínima</strong></p>
-          <p class="card-footnote">Prioriza el Panteón y las visitas interiores; visita la plaza si hay una pausa de lluvia.</p>
-        </article>
-        <article class="info-card">
-          <p class="eyebrow">POSIBLES CHUBASCOS</p>
-          <h3>Día 5</h3>
-          <p><strong>13 °C máxima · 7 °C mínima</strong></p>
-          <p class="card-footnote">No dependas del autobús turístico si llueve; prioriza la basílica y llegar puntualmente a la estación.</p>
-        </article>
-        <article class="info-card">
-          <p class="eyebrow">DICIEMBRE · ROMA</p>
-          <h3>Prepara el día.</h3>
-          <p>Temperatura habitual: máxima cercana a 13 °C y mínima alrededor de 5 °C. Anochecer aproximado: 16:40.</p>
-          <p><strong>Recomendado:</strong> paraguas plegable, impermeable, calzado cómodo resistente al agua y ropa por capas.</p>
-          <p class="card-footnote">Datos orientativos, no una previsión definitiva. Consulta la previsión meteorológica actualizada antes de cada jornada y actualiza estos datos antes del viaje.</p>
-        </article>
+      <div class="day-controls">
+        <p class="card-footnote" id="weather-status" role="status" aria-live="polite">Cargando el tiempo de Roma…</p>
+        <button class="arrow-button" id="refresh-weather" type="button">Actualizar ↻</button>
       </div>
+      <article class="info-card" id="weather-current" aria-live="polite" aria-busy="true">
+        <p class="eyebrow">AHORA EN ROMA</p>
+        <h3>Consultando las condiciones actuales…</h3>
+      </article>
+      <div class="practical-grid" id="weather-forecast" aria-label="Previsión meteorológica para los próximos cinco días"></div>
+      <p class="card-footnote">Datos de <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Requiere conexión a internet.</p>
     </section>
 
     <section class="content-section practical-section" id="practico">
