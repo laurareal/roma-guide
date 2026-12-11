@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24372f">
+  <meta name="description" content="Guía flexible de cinco días para descubrir Roma.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Roma">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Roma · The Art of Travelling</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#inicio" aria-label="Roma, inicio">R<span>·</span></a>
+    <a class="header-link" href="#plan">EL VIAJE <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow">GUÍA DE VIAJE · ITALIA</p>
+        <h1 id="hero-title">ROMA <span>·</span><br>THE ART OF<br>TRAVELLING</h1>
+        <div class="hero-rule"></div>
+        <p class="hero-note">Cinco días entre calles eternas,<br>arte y la dolce vita.</p>
+      </div>
+      <div class="hero-index" aria-hidden="true">ITALIA&nbsp; / &nbsp;LA CITTÀ ETERNA</div>
+      <a class="scroll-cue" href="#viaje"><span></span> DESCUBRIR EL VIAJE</a>
+    </section>
+
+    <section class="trip-strip" id="viaje" aria-label="Datos del viaje">
+      <div class="strip-item">
+        <span class="strip-label">DURACIÓN</span>
+        <span class="strip-value">Cinco días · flexible</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-label">ESTANCIA</span>
+        <span class="strip-value">Alojamiento en Roma</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-label">RECORRIDO</span>
+        <span class="strip-value">Centro · Vaticano · Trastevere</span>
+      </div>
+    </section>
+
+    <section class="content-section itinerary-section" id="plan">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EL RECORRIDO</p>
+          <h2>Cinco días<br><em>en Roma.</em></h2>
+        </div>
+        <p class="section-intro">Un plan para pasear sin prisa.<br>Elige un día para ver sus detalles.</p>
+      </div>
+
+      <nav class="day-nav" aria-label="Seleccionar día del itinerario" id="day-nav"></nav>
+      <div class="day-panel" id="day-panel" aria-live="polite"></div>
+      <div class="day-controls">
+        <button class="arrow-button" id="previous-day" type="button" aria-label="Día anterior">← <span>Anterior</span></button>
+        <span class="day-count" id="day-count" aria-live="polite"></span>
+        <button class="arrow-button" id="next-day" type="button" aria-label="Día siguiente"><span>Siguiente</span> →</button>
+      </div>
+    </section>
+
+    <section class="content-section practical-section" id="practico">
+      <div class="section-heading compact-heading">
+        <div>
+          <p class="eyebrow">ANTES DE SALIR</p>
+          <h2>Todo en <em>orden.</em></h2>
+        </div>
+        <p class="section-intro">Visitas, transporte<br>y pequeños imprescindibles.</p>
+      </div>
+
+      <div class="practical-grid">
+        <article class="info-card reservations-card">
+          <p class="eyebrow">ENTRADAS &amp; PLANIFICACIÓN</p>
+          <h3>Planifica las visitas.</h3>
+          <ul class="reservation-list">
+            <li>
+              <span class="reservation-date">VISITA</span>
+              <span class="reservation-detail"><strong>Museos Vaticanos &amp; Sixtina</strong><small>Consulta disponibilidad y entradas oficiales.</small></span>
+              <a class="map-icon" href="https://www.google.com/maps/search/?api=1&query=Vatican+Museums+Rome" target="_blank" rel="noopener noreferrer" aria-label="Abrir Museos Vaticanos en Google Maps">↗</a>
+            </li>
+            <li>
+              <span class="reservation-date">VISITA</span>
+              <span class="reservation-detail"><strong>Coliseo</strong><small>Consulta disponibilidad y entradas oficiales.</small></span>
+              <a class="map-icon" href="https://www.google.com/maps/search/?api=1&query=Colosseum+Rome" target="_blank" rel="noopener noreferrer" aria-label="Abrir Coliseo en Google Maps">↗</a>
+            </li>
+            <li>
+              <span class="reservation-date">OPCIONAL</span>
+              <span class="reservation-detail"><strong>Big Bus</strong><small>Consulta las condiciones del pase de 24 h.</small></span>
+              <a class="map-icon" href="https://www.google.com/maps/search/?api=1&query=Big+Bus+Rome" target="_blank" rel="noopener noreferrer" aria-label="Buscar Big Bus Roma en Google Maps">↗</a>
+            </li>
+          </ul>
+          <p class="card-footnote">Comprueba horarios, condiciones y disponibilidad antes de visitar.</p>
+        </article>
+
+        <article class="info-card transport-card">
+          <p class="eyebrow">CÓMO MOVERSE</p>
+          <h3>Roma, a tu ritmo.</h3>
+          <ul class="transport-list">
+            <li><span class="transport-mark">01</span><span><strong>A pie</strong><small>El centro se descubre paso a paso.</small></span></li>
+            <li><span class="transport-mark">02</span><span><strong>Villa Borghese</strong><small>Una opción para recorrer el parque en bicicleta.</small></span></li>
+            <li><span class="transport-mark">03</span><span><strong>Big Bus · 24 h</strong><small>Una alternativa para enlazar los principales puntos turísticos.</small></span></li>
+            <li><span class="transport-mark">04</span><span><strong>Leonardo Express</strong><small>Conexión entre Termini y Fiumicino. Consulta los horarios oficiales.</small></span></li>
+          </ul>
+          <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Leonardo+Express+Roma+Termini+Fiumicino" target="_blank" rel="noopener noreferrer">Ver Termini en Maps ↗</a>
+        </article>
+
+        <article class="info-card checklist-card">
+          <div class="checklist-heading">
+            <div>
+              <p class="eyebrow">CHECKLIST DE VIAJE</p>
+              <h3>Pequeños detalles.</h3>
+            </div>
+            <span class="progress-label" id="progress-label">0 / 6</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Progreso de la checklist" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+          <ul class="checklist" id="checklist"></ul>
+          <p class="card-footnote">Se guarda en este dispositivo.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-mark" href="#inicio">ROMA</a>
+    <p>BUON VIAGGIO</p>
+    <a class="back-top" href="#inicio" aria-label="Volver al inicio">↑</a>
+  </footer>
+</body>
+</html>

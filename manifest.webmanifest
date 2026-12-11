@@ -1,0 +1,19 @@
+{
+  "name": "Roma · The Art of Travelling",
+  "short_name": "Roma",
+  "description": "Guía flexible de cinco días para descubrir Roma.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F0E7",
+  "theme_color": "#24372F",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
